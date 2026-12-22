@@ -1,5 +1,5 @@
-// Pashu Bazaar service worker: network first, falls back to the last cached copy when offline.
-const CACHE = "pashu-bazaar-v1";
+// Paalvaan service worker: network first, falls back to the last cached copy when offline.
+const CACHE = "paalvaan-v1";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil(

@@ -30,9 +30,39 @@ export function sampleAnimals(now:number):Animal[]{const date=(days:number)=>new
 ['a1','Buffalo','Murrah','Rohtak','Haryana',14,135000,2],['a2','Buffalo','Jaffrabadi','Junagadh','Gujarat',12,110000,3],['a3','Buffalo','Murrah','Karimnagar','Telangana',11,105000,2],['a4','Buffalo','Banni','Kutch','Gujarat',10,95000,1],['a5','Buffalo','Murrah','Ludhiana','Punjab',16,155000,3],['a6','Buffalo','Banni','Bhuj','Gujarat',0,55000,0],['a7','Cow','HF','Guntur','Andhra Pradesh',18,72000,2],['a8','Cow','Gir','Anand','Gujarat',10,80000,1]
 ].map((row,i)=>({id:String(row[0]),animal:String(row[1]),breed:String(row[2]),district:String(row[3]),state:String(row[4]),milk:Number(row[5]),price:Number(row[6]),lactation:Number(row[7]),gender:'Female',status:i===5?'Calf':i===3?'Pregnant':'Milking',vetDate:date(i===4?75:15+i),vetName:'Sample veterinarian',health:i===2?['Skin or tick infection']:[],tag:i===3?'':'123456789012',fmdDate:date(45),brucellosis:i!==2,video:i!==3&&i!==5,photos:[],certificate:'Sample vet certificate — not a real document',sold:false}));}
 export const copy:Record<Lang,{nav:string[];hero:string;sub:string;actions:string[];listen:string;buy:string;book:string;sell:string;check:string}>={
-en:{nav:['Home','Experts','Buy','Sell','Review'],hero:'Better decisions.\nA better dairy.',sub:'Learn from farmers who’ve done it. Find healthy animals. Grow your dairy with confidence.',actions:['Talk to an expert','Buy an animal','Sell my animal','Plan my farm'],listen:'Listen',buy:'Request to buy',book:'Confirm demo booking',sell:'Publish sample listing',check:'Check my plan with an expert'},
-te:{nav:['హోమ్','నిపుణులు','కొనండి','అమ్మండి','సమీక్ష'],hero:'మంచి నిర్ణయాలు.\nమెరుగైన పాడి పరిశ్రమ.',sub:'అనుభవజ్ఞులైన రైతుల నుండి నేర్చుకోండి. ఆరోగ్యమైన పశువులను కనుగొనండి. నమ్మకంతో ఎదగండి.',actions:['నిపుణుడితో మాట్లాడండి','పశువును కొనండి','నా పశువును అమ్మండి','నా ఫారం ప్రణాళిక'],listen:'వినండి',buy:'కొనుగోలు అభ్యర్థన',book:'డెమో బుకింగ్ నిర్ధారించండి',sell:'నమూనా ప్రకటన ప్రచురించండి',check:'నా ప్రణాళికను నిపుణుడితో తనిఖీ చేయండి'},
-hi:{nav:['होम','विशेषज्ञ','खरीदें','बेचें','समीक्षा'],hero:'बेहतर फैसले.\nबेहतर डेयरी.',sub:'अनुभवी किसानों से सीखें। स्वस्थ पशु खोजें। भरोसे के साथ अपनी डेयरी बढ़ाएं।',actions:['विशेषज्ञ से बात करें','पशु खरीदें','मेरा पशु बेचें','मेरे फार्म की योजना'],listen:'सुनें',buy:'खरीदने का अनुरोध',book:'डेमो बुकिंग पक्की करें',sell:'नमूना विज्ञापन प्रकाशित करें',check:'विशेषज्ञ से मेरी योजना जांचें'},
-pa:{nav:['ਹੋਮ','ਮਾਹਿਰ','ਖਰੀਦੋ','ਵੇਚੋ','ਸਮੀਖਿਆ'],hero:'ਬਿਹਤਰ ਫੈਸਲੇ.\nਬਿਹਤਰ ਡੇਅਰੀ.',sub:'ਤਜਰਬੇਕਾਰ ਕਿਸਾਨਾਂ ਤੋਂ ਸਿੱਖੋ। ਸਿਹਤਮੰਦ ਪਸ਼ੂ ਲੱਭੋ। ਭਰੋਸੇ ਨਾਲ ਆਪਣੀ ਡੇਅਰੀ ਵਧਾਓ।',actions:['ਮਾਹਿਰ ਨਾਲ ਗੱਲ ਕਰੋ','ਪਸ਼ੂ ਖਰੀਦੋ','ਮੇਰਾ ਪਸ਼ੂ ਵੇਚੋ','ਮੇਰੇ ਫਾਰਮ ਦੀ ਯੋਜਨਾ'],listen:'ਸੁਣੋ',buy:'ਖਰੀਦਣ ਦੀ ਬੇਨਤੀ',book:'ਡੈਮੋ ਬੁਕਿੰਗ ਪੱਕੀ ਕਰੋ',sell:'ਨਮੂਨਾ ਇਸ਼ਤਿਹਾਰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ',check:'ਮਾਹਿਰ ਤੋਂ ਮੇਰੀ ਯੋਜਨਾ ਜਾਂਚੋ'}};
+en:{nav:['Home','Experts','Buy','Sell','Farm'],hero:'Better decisions.\nA better dairy.',sub:'Learn from farmers who’ve done it. Find healthy animals. Grow your dairy with confidence.',actions:['Talk to an expert','Buy an animal','Sell my animal','Plan my farm'],listen:'Listen',buy:'Request to buy',book:'Confirm demo booking',sell:'Publish sample listing',check:'Check my plan with an expert'},
+te:{nav:['హోమ్','నిపుణులు','కొనండి','అమ్మండి','ఫామ్'],hero:'మంచి నిర్ణయాలు.\nమెరుగైన పాడి పరిశ్రమ.',sub:'అనుభవజ్ఞులైన రైతుల నుండి నేర్చుకోండి. ఆరోగ్యమైన పశువులను కనుగొనండి. నమ్మకంతో ఎదగండి.',actions:['నిపుణుడితో మాట్లాడండి','పశువును కొనండి','నా పశువును అమ్మండి','నా ఫారం ప్రణాళిక'],listen:'వినండి',buy:'కొనుగోలు అభ్యర్థన',book:'డెమో బుకింగ్ నిర్ధారించండి',sell:'నమూనా ప్రకటన ప్రచురించండి',check:'నా ప్రణాళికను నిపుణుడితో తనిఖీ చేయండి'},
+hi:{nav:['होम','विशेषज्ञ','खरीदें','बेचें','फार्म'],hero:'बेहतर फैसले.\nबेहतर डेयरी.',sub:'अनुभवी किसानों से सीखें। स्वस्थ पशु खोजें। भरोसे के साथ अपनी डेयरी बढ़ाएं।',actions:['विशेषज्ञ से बात करें','पशु खरीदें','मेरा पशु बेचें','मेरे फार्म की योजना'],listen:'सुनें',buy:'खरीदने का अनुरोध',book:'डेमो बुकिंग पक्की करें',sell:'नमूना विज्ञापन प्रकाशित करें',check:'विशेषज्ञ से मेरी योजना जांचें'},
+pa:{nav:['ਹੋਮ','ਮਾਹਿਰ','ਖਰੀਦੋ','ਵੇਚੋ','ਫਾਰਮ'],hero:'ਬਿਹਤਰ ਫੈਸਲੇ.\nਬਿਹਤਰ ਡੇਅਰੀ.',sub:'ਤਜਰਬੇਕਾਰ ਕਿਸਾਨਾਂ ਤੋਂ ਸਿੱਖੋ। ਸਿਹਤਮੰਦ ਪਸ਼ੂ ਲੱਭੋ। ਭਰੋਸੇ ਨਾਲ ਆਪਣੀ ਡੇਅਰੀ ਵਧਾਓ।',actions:['ਮਾਹਿਰ ਨਾਲ ਗੱਲ ਕਰੋ','ਪਸ਼ੂ ਖਰੀਦੋ','ਮੇਰਾ ਪਸ਼ੂ ਵੇਚੋ','ਮੇਰੇ ਫਾਰਮ ਦੀ ਯੋਜਨਾ'],listen:'ਸੁਣੋ',buy:'ਖਰੀਦਣ ਦੀ ਬੇਨਤੀ',book:'ਡੈਮੋ ਬੁਕਿੰਗ ਪੱਕੀ ਕਰੋ',sell:'ਨਮੂਨਾ ਇਸ਼ਤਿਹਾਰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ',check:'ਮਾਹਿਰ ਤੋਂ ਮੇਰੀ ਯੋਜਨਾ ਜਾਂਚੋ'}};
 export function priceSpeech(lang:Lang,price:number,suggest:number,receive:number,passportScore:number){const p=money(price),s=money(suggest),r=money(receive);return lang==='te'?`ప్రకటన ధర ${p}. సూచించిన ధర ${s}. మీకు అందేది ${r}. పశు పాస్‌పోర్ట్ స్కోరు ${passportScore}, వందలో.`:lang==='hi'?`विज्ञापन कीमत ${p}। सुझाई गई कीमत ${s}। आपको मिलेंगे ${r}। पशु पासपोर्ट अंक ${passportScore}, सौ में से।`:lang==='pa'?`ਇਸ਼ਤਿਹਾਰ ਕੀਮਤ ${p}। ਸੁਝਾਈ ਕੀਮਤ ${s}। ਤੁਹਾਨੂੰ ਮਿਲਣਗੇ ${r}। ਪਸ਼ੂ ਪਾਸਪੋਰਟ ਅੰਕ ${passportScore}, ਸੌ ਵਿੱਚੋਂ।`:`Listing price ${p}. Suggested price ${s}. Seller receives ${r}. Pashu Passport score ${passportScore} out of one hundred.`;}
-export const pageHead=(title:string,description:string)=>({meta:[{title:`${title} | Pashu Bazaar`},{name:'description',content:description},{property:'og:title',content:`${title} | Pashu Bazaar`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]});
+export const pageHead=(title:string,description:string)=>({meta:[{title:`${title} | Paalvaan`},{name:'description',content:description},{property:'og:title',content:`${title} | Paalvaan`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]});
+/* ---------- Farm tools: herd reminders and milk rate (illustrative schedules, confirm with a local vet) ---------- */
+export type Herd={id:string;name:string;tag:string;kind:string;sex:string;born:string;fmd:string;bruc:boolean;deworm:string;hs:string};
+export type MilkEntry={id:string;date:string;session:string;litres:number;fat:number;snf:number;amount:number};
+const DAY=86400000;
+export const schedule={fmdDays:183,dewormDays:120,hsDays:365,brucFromMonths:4,brucToMonths:8};
+export type Due={id:string;animal:string;task:string;due:number;note:string};
+export function dues(herd:Herd[],now:number):Due[]{
+  const out:Due[]=[];
+  for(const h of herd){
+    const name=h.name||h.tag||h.kind;
+    const next=(last:string,days:number)=>{const t=Date.parse(last);return Number.isFinite(t)?t+days*DAY:now;};
+    out.push({id:h.id+'-fmd',animal:name,task:'FMD vaccine',due:next(h.fmd,schedule.fmdDays),note:h.fmd?`Last given ${h.fmd}`:'No date recorded'});
+    out.push({id:h.id+'-dw',animal:name,task:'Deworming',due:next(h.deworm,schedule.dewormDays),note:h.deworm?`Last given ${h.deworm}`:'No date recorded'});
+    out.push({id:h.id+'-hs',animal:name,task:'HS vaccine (before monsoon)',due:next(h.hs,schedule.hsDays),note:h.hs?`Last given ${h.hs}`:'No date recorded'});
+    if(h.sex==='Female'&&!h.bruc){
+      const born=Date.parse(h.born);
+      if(Number.isFinite(born)){
+        const from=born+schedule.brucFromMonths*30.4*DAY,to=born+schedule.brucToMonths*30.4*DAY;
+        if(now<from)out.push({id:h.id+'-br',animal:name,task:'Brucellosis vaccine (female calf)',due:from,note:'One dose between 4 and 8 months of age'});
+        else if(now<=to)out.push({id:h.id+'-br',animal:name,task:'Brucellosis vaccine (female calf)',due:now,note:'Window open until 8 months of age'});
+        else out.push({id:h.id+'-br',animal:name,task:'Brucellosis vaccine (female calf)',due:to,note:'Past the 8 month window. Ask your vet'});
+      }
+    }
+  }
+  return out.sort((a,b)=>a.due-b.due);
+}
+export function dueLabel(due:number,now:number){const d=Math.ceil((due-now)/DAY);return d<0?{text:`${-d} days late`,tone:'late'}:d===0?{text:'Due today',tone:'soon'}:d<=14?{text:`In ${d} days`,tone:'soon'}:{text:`In ${d} days`,tone:'ok'};}
+/** Milk is paid on fat and SNF content. Rates are rupees per kg of fat and per kg of SNF. 1 litre of milk weighs about 1.03 kg. */
+export function milkAmount(litres:number,fat:number,snf:number,fatRate:number,snfRate:number){return litres*1.03*(fat*fatRate+snf*snfRate)/100;}
+export const defaultRates={fat:550,snf:165};
