@@ -1,0 +1,18 @@
+import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
+import {z} from 'zod';
+import {copy,sampleAnimals,type Animal,type Lang,type FeeModel} from '@/lib/bazaar';
+import {registerOffline} from '@/lib/offline';
+export type Call={id:string;expert:string;minutes:number;mode:string;slot:string;question:string;price:number};
+export type Request={animalId:string;id:string};
+const animalSchema=z.object({id:z.string(),animal:z.string(),breed:z.string(),gender:z.string(),status:z.string(),lactation:z.number(),milk:z.number(),state:z.string(),district:z.string(),price:z.number(),vetDate:z.string(),vetName:z.string(),health:z.array(z.string()),tag:z.string(),fmdDate:z.string(),brucellosis:z.boolean(),video:z.boolean(),photos:z.array(z.string()),certificate:z.string(),sold:z.boolean()});
+const storageSchema=z.object({lang:z.enum(['en','te','hi','pa']),dark:z.boolean(),model:z.enum(['buyer','both','flat']),listings:z.array(animalSchema),calls:z.array(z.object({id:z.string(),expert:z.string(),minutes:z.number(),mode:z.string(),slot:z.string(),question:z.string(),price:z.number()})),requests:z.array(z.object({animalId:z.string(),id:z.string()}))});
+type State=z.infer<typeof storageSchema>;
+const initial:State={lang:'en',dark:false,model:'buyer',listings:[],calls:[],requests:[]};
+const Context=createContext<{state:State;update:(value:Partial<State>)=>void;animals:Animal[];now:number;ready:boolean;notice:string;notify:(s:string)=>void;listen:(s:string)=>void}|null>(null);
+export function BazaarProvider({children}:{children:ReactNode}){const [state,setState]=useState(initial);const [ready,setReady]=useState(false);const [now,setNow]=useState(0);const [notice,notify]=useState('');
+useEffect(()=>{setNow(Date.now());try{const parsed=storageSchema.safeParse(JSON.parse(localStorage.getItem('pashu-bazaar-v1')??'null'));if(parsed.success)setState(parsed.data);}catch{notify('Your saved demo could not be opened. You can start again.');}setReady(true);registerOffline().catch(()=>notify('Offline setup is unavailable. You can still use the app online.'));},[]);
+useEffect(()=>{if(!ready)return;document.documentElement.classList.toggle('dark',state.dark);document.documentElement.lang=state.lang;try{localStorage.setItem('pashu-bazaar-v1',JSON.stringify(state));}catch{notify('Browser storage is full. Remove some photos before saving more listings.');}},[state,ready]);
+const update=(value:Partial<State>)=>setState(prev=>({...prev,...value}));
+const listen=(text:string)=>{if(!('speechSynthesis' in window)){notify('This device cannot read aloud. Please read the text or ask someone nearby to help.');return;}const locale:Record<Lang,string>={en:'en-IN',te:'te-IN',hi:'hi-IN',pa:'pa-IN'};const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang===locale[state.lang])??voices.find(v=>v.lang.startsWith(state.lang));if(!voice){notify('A voice for this language is not available on this device. Please add a language voice in your device settings.');return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=locale[state.lang];utterance.voice=voice;utterance.rate=0.85;utterance.onerror=()=>notify('We could not read this aloud. Please try again.');window.speechSynthesis.speak(utterance);notify('Reading aloud…');};
+return <Context.Provider value={{state,update,animals:[...state.listings,...sampleAnimals(now)],now,ready,notice,notify,listen}}>{children}</Context.Provider>;}
+export function useBazaar(){const ctx=useContext(Context);if(!ctx)throw new Error('Pashu Bazaar provider is missing');return {...ctx,t:copy[ctx.state.lang]};}

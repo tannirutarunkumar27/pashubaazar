@@ -1,0 +1,17 @@
+logs
+*.log
+node_modules
+dist
+dist-ssr
+.output
+.vercel
+.vinxi
+.tanstack/**
+.nitro
+*.local
+.wrangler/
+.dev.vars
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
