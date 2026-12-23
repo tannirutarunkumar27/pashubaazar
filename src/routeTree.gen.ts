@@ -14,6 +14,7 @@ import { Route as BuyRouteImport } from './routes/buy'
 import { Route as ExpertsRouteImport } from './routes/experts'
 import { Route as FarmRouteImport } from './routes/farm'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SellRouteImport } from './routes/sell'
 
@@ -42,6 +43,11 @@ const JoinRoute = JoinRouteImport.update({
   path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhotosRoute = PhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewRoute = ReviewRouteImport.update({
   id: '/review',
   path: '/review',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/experts': typeof ExpertsRoute
   '/farm': typeof FarmRoute
   '/join': typeof JoinRoute
+  '/photos': typeof PhotosRoute
   '/review': typeof ReviewRoute
   '/sell': typeof SellRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/experts': typeof ExpertsRoute
   '/farm': typeof FarmRoute
   '/join': typeof JoinRoute
+  '/photos': typeof PhotosRoute
   '/review': typeof ReviewRoute
   '/sell': typeof SellRoute
 }
@@ -78,14 +86,31 @@ export interface FileRoutesById {
   '/experts': typeof ExpertsRoute
   '/farm': typeof FarmRoute
   '/join': typeof JoinRoute
+  '/photos': typeof PhotosRoute
   '/review': typeof ReviewRoute
   '/sell': typeof SellRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/buy' | '/experts' | '/farm' | '/join' | '/review' | '/sell'
+  fullPaths:
+    | '/'
+    | '/buy'
+    | '/experts'
+    | '/farm'
+    | '/join'
+    | '/photos'
+    | '/review'
+    | '/sell'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/buy' | '/experts' | '/farm' | '/join' | '/review' | '/sell'
+  to:
+    | '/'
+    | '/buy'
+    | '/experts'
+    | '/farm'
+    | '/join'
+    | '/photos'
+    | '/review'
+    | '/sell'
   id:
     | '__root__'
     | '/'
@@ -93,6 +118,7 @@ export interface FileRouteTypes {
     | '/experts'
     | '/farm'
     | '/join'
+    | '/photos'
     | '/review'
     | '/sell'
   fileRoutesById: FileRoutesById
@@ -103,6 +129,7 @@ export interface RootRouteChildren {
   ExpertsRoute: typeof ExpertsRoute
   FarmRoute: typeof FarmRoute
   JoinRoute: typeof JoinRoute
+  PhotosRoute: typeof PhotosRoute
   ReviewRoute: typeof ReviewRoute
   SellRoute: typeof SellRoute
 }
@@ -144,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/photos': {
+      id: '/photos'
+      path: '/photos'
+      fullPath: '/photos'
+      preLoaderRoute: typeof PhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/review': {
       id: '/review'
       path: '/review'
@@ -167,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExpertsRoute: ExpertsRoute,
   FarmRoute: FarmRoute,
   JoinRoute: JoinRoute,
+  PhotosRoute: PhotosRoute,
   ReviewRoute: ReviewRoute,
   SellRoute: SellRoute,
 }
