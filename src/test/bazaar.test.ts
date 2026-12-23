@@ -15,3 +15,12 @@ it('schedules FMD six months after the last dose',()=>{const l=dues([{...base,fm
 it('opens the brucellosis window for female calves between 4 and 8 months',()=>{const calf={...base,bruc:false,born:'2026-07-22',fmd:'2026-12-01',deworm:'2026-12-01',hs:'2026-12-01'};const b=dues([calf],now).find(d=>d.task.startsWith('Brucellosis'))!;expect(b.due).toBe(now);const old={...calf,born:'2025-01-01'};expect(dues([old],now).find(d=>d.task.startsWith('Brucellosis'))!.note).toMatch(/Ask your vet/);expect(dues([{...calf,bruc:true}],now).some(d=>d.task.startsWith('Brucellosis'))).toBe(false);expect(dues([{...calf,sex:'Male'}],now).some(d=>d.task.startsWith('Brucellosis'))).toBe(false);});
 it('labels late and upcoming doses',()=>{expect(dueLabel(now-3*86400000,now)).toEqual({text:'3 days late',tone:'late'});expect(dueLabel(now+5*86400000,now).tone).toBe('soon');});
 });
+
+import {feedPlan,feedDefaults,hasOffAppContact,needsVet,loanEstimate,concentrateShare} from '@/lib/bazaar';
+describe('feed, safety and loan helpers',()=>{
+  it('feed plan scales with milk and costs add up',()=>{const a=feedPlan({...feedDefaults,milk:5}),b=feedPlan({...feedDefaults,milk:15});expect(b.dmi).toBeGreaterThan(a.dmi);expect(b.conc).toBeGreaterThan(a.conc);expect(a.cost).toBeGreaterThan(0);});
+  it('concentrate share bands',()=>{expect(concentrateShare(4)).toBe(0);expect(concentrateShare(20)).toBe(0.5);});
+  it('detects off-app contact',()=>{expect(hasOffAppContact('call me 9876543210')).toBe(true);expect(hasOffAppContact('pay ravi@ybl')).toBe(true);expect(hasOffAppContact('wa.me/123')).toBe(true);expect(hasOffAppContact('How do I build a shed for 10 buffaloes?')).toBe(false);});
+  it('flags illness questions',()=>{expect(needsVet('my buffalo has fever')).toBe(true);expect(needsVet('best green fodder?')).toBe(false);});
+  it('loan estimate keeps collateral-free cap',()=>{expect(loanEstimate(10,35000)).toEqual({total:350000,collateralFree:200000,extra:150000});});
+});
