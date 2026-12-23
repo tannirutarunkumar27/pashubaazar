@@ -73,7 +73,9 @@ export const feedDefaults:FeedInput={weight:400,milk:10,greenPrice:2,dryPrice:7,
 export const feedConfig={dmiBodyShare:0.02,dmiPerMilkKg:1/3,greenDm:0.2,dryDm:0.9,concDm:0.9,greenShareOfRoughage:2/3,mineralGrams:50};
 /** Share of the dry matter that comes from concentrate. Bands are a rough reading of buffalo guidance (100:0 up to about 5 L, 50:50 at 16 to 20 L). */
 export function concentrateShare(milk:number){return milk<=5?0:milk<=8?0.2:milk<=12?0.3:milk<=16?0.4:0.5;}
-export function feedPlan(i:FeedInput){
+export function feedPlan(raw:FeedInput){
+  const n=(v:number,max:number)=>Number.isFinite(v)?Math.min(Math.max(v,0),max):0;
+  const i:FeedInput={weight:n(raw.weight,1500),milk:n(raw.milk,60),greenPrice:n(raw.greenPrice,1000),dryPrice:n(raw.dryPrice,1000),concPrice:n(raw.concPrice,1000),mineralPrice:n(raw.mineralPrice,5000)};
   const dmi=feedConfig.dmiBodyShare*i.weight+i.milk*feedConfig.dmiPerMilkKg;
   const concDm=dmi*concentrateShare(i.milk),roughDm=dmi-concDm;
   const green=roughDm*feedConfig.greenShareOfRoughage/feedConfig.greenDm,dry=roughDm*(1-feedConfig.greenShareOfRoughage)/feedConfig.dryDm,conc=concDm/feedConfig.concDm;
@@ -95,11 +97,11 @@ export const schemes:Scheme[]=[
 ];
 export const helplines=[{name:'Kisan Call Centre',number:'1800-180-1551',note:'Free. About 6 am to 10 pm. Sources disagree about Sundays.'},{name:'Animal helpline 1962',number:'1962',note:'Run by state governments, so hours and coverage vary.'}];
 export const scaleOfFinance=35000;
-export function loanEstimate(animals:number,perAnimal:number){const total=animals*perAnimal;return {total,collateralFree:Math.min(total,200000),extra:Math.max(0,total-200000)};}
+export function loanEstimate(animals:number,perAnimal:number){const total=Math.max(0,Number.isFinite(animals)?animals:0)*Math.max(0,Number.isFinite(perAnimal)?perAnimal:0);return {total,collateralFree:Math.min(total,200000),extra:Math.max(0,total-200000)};}
 
 /* ---------- Safety helpers ---------- */
 /** True when text contains an Indian mobile number, a UPI id, a link or a request to talk off the app. */
-export function hasOffAppContact(text:string){const t=text.replace(/[\s-]/g,'');return /(?:\+?91)?[6-9]\d{9}/.test(t)||/[a-z0-9._-]{2,}@(?:ok[a-z]+|ybl|ibl|axl|paytm|upi|apl|sbi|hdfc[a-z]*|icici)\b/i.test(text)||/https?:\/\/|wa\.me|whatsapp|telegram/i.test(text);}
+export function hasOffAppContact(text:string){const t=text.replace(/[\s-]/g,'');return /(?<!\d)(?:\+?91)?[6-9]\d{9}(?!\d)/.test(t)||/[a-z0-9._-]{2,}@(?:ok[a-z]+|ybl|ibl|axl|paytm|upi|apl|sbi|hdfc[a-z]*|icici)\b/i.test(text)||/https?:\/\/|wa\.me|whatsapp|telegram/i.test(text);}
 const illness=['fever','disease','medicine','tablet','injection','antibiotic','dose','mastitis','infection','swelling','wound','bleeding','not eating','diarrhoea','diarrhea','pregnan','abortion','paralysis','bloat','poison','జ్వరం','మందు','बुखार','दवा','ਬੁਖਾਰ','ਦਵਾਈ'];
 export function needsVet(text:string){const t=text.toLowerCase();return illness.some(w=>t.includes(w));}
 export const buyerChecklist=['Watch the animal being milked, and note the litres yourself.','Match the 12-digit ear tag with the papers.','Check udder, teeth (for age), legs and hooves.','Ask for vaccination and vet records.','Take a vet with you or meet at a vet clinic or public market.','Never pay an advance to someone you have not met. Do not trust payment screenshots: check your bank.','Keep new animals apart from your herd for 2 to 3 weeks.'];

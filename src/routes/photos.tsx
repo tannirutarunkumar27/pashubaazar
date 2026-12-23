@@ -1,5 +1,5 @@
 import {createFileRoute} from '@tanstack/react-router';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Search,Check,Copy} from 'lucide-react';
 import {pageHead} from '@/lib/bazaar';
 export const Route=createFileRoute('/photos')({head:()=>pageHead('Photo picker','Search free-licence photos on Wikimedia Commons and choose the ones to keep.'),component:PhotosPage});
@@ -11,22 +11,22 @@ function PhotosPage(){
   const [q,setQ]=useState('Murrah buffalo');
   const [results,setResults]=useState<Photo[]>([]);
   const [picks,setPicks]=useState<Photo[]>([]);
-  const [busy,setBusy]=useState(false);
+  const [busy,setBusy]=useState(false);const [loaded,setLoaded]=useState(false);const reqId=useRef(0);
   const [msg,setMsg]=useState('');
-  useEffect(()=>{try{setPicks(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch{/* ignore */}},[]);
-  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(picks));}catch{/* ignore */}},[picks]);
+  useEffect(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))setPicks(v.filter(p=>p&&typeof p.full==='string'&&/^https:\/\/upload\.wikimedia\.org\//.test(p.full)&&typeof p.thumb==='string'&&/^https:\/\/upload\.wikimedia\.org\//.test(p.thumb)));}catch{/* ignore */}setLoaded(true);},[]);
+  useEffect(()=>{if(!loaded)return;try{localStorage.setItem(KEY,JSON.stringify(picks));}catch{/* ignore */}},[picks,loaded]);
   const search=async(term:string)=>{
-    setBusy(true);setMsg('');
+    const id=++reqId.current;setBusy(true);setMsg('');
     try{
       const url='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',generator:'search',gsrnamespace:'6',gsrlimit:'24',gsrsearch:`${term} filetype:bitmap`,prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'480'});
       const r=await fetch(url);
       if(!r.ok)throw new Error(String(r.status));
-      const j=await r.json();
+      const j=await r.json();if(id!==reqId.current)return;
       const pages=Object.values(j.query?.pages??{}) as any[];
-      const list:Photo[]=pages.filter(p=>p.imageinfo?.[0]&&/jpeg|png/.test(p.imageinfo[0].mime)).map(p=>{const i=p.imageinfo[0],m=i.extmetadata||{};return {title:p.title.replace(/^File:/,''),thumb:i.thumburl,full:i.url,page:i.descriptionurl,author:strip(m.Artist?.value)||'Unknown',license:strip(m.LicenseShortName?.value)||'See page',licenseUrl:strip(m.LicenseUrl?.value)};});
+      const list:Photo[]=pages.filter(p=>p.imageinfo?.[0]&&/jpeg|png/.test(p.imageinfo[0].mime)&&String(p.imageinfo[0].thumburl).startsWith('https://upload.wikimedia.org/')).map(p=>{const i=p.imageinfo[0],m=i.extmetadata||{};return {title:p.title.replace(/^File:/,''),thumb:i.thumburl,full:i.url,page:i.descriptionurl,author:strip(m.Artist?.value)||'Unknown',license:strip(m.LicenseShortName?.value)||'See page',licenseUrl:strip(m.LicenseUrl?.value)};});
       setResults(list);if(!list.length)setMsg('No photos found. Try another search.');
-    }catch{setMsg('Could not reach Wikimedia right now. Wait a minute and try again.');}
-    setBusy(false);
+    }catch{if(id!==reqId.current)return;setMsg('Could not reach Wikimedia right now. Wait a minute and try again.');}
+    if(id===reqId.current)setBusy(false);
   };
   useEffect(()=>{search('Murrah buffalo');},[]);
   const has=(p:Photo)=>picks.some(x=>x.full===p.full);

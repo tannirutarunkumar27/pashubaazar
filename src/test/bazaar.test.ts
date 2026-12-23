@@ -24,3 +24,7 @@ describe('feed, safety and loan helpers',()=>{
   it('flags illness questions',()=>{expect(needsVet('my buffalo has fever')).toBe(true);expect(needsVet('best green fodder?')).toBe(false);});
   it('loan estimate keeps collateral-free cap',()=>{expect(loanEstimate(10,35000)).toEqual({total:350000,collateralFree:200000,extra:150000});});
 });
+describe('audit fixes',()=>{
+  it('a 12-digit ear tag is not a phone number',()=>{expect(hasOffAppContact('tag 123456789012 on my buffalo')).toBe(false);});
+  it('bad numbers do not break the feed plan',()=>{const r=feedPlan({...feedDefaults,milk:NaN,weight:-5});expect(Number.isFinite(r.cost)).toBe(true);expect(loanEstimate(-3,NaN).total).toBe(0);});
+});
