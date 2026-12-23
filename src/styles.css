@@ -33,3 +33,5 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .scope-note{background:var(--secondary);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:13px}.scope-note b{display:block;margin-bottom:4px}.scope-note p{font-size:13px}
 .kind-badge{font-size:10px;font-weight:700;padding:4px 8px;border-radius:6px;background:var(--gold-soft);color:var(--foreground)}.kind-badge.vet{background:var(--secondary);color:var(--primary)}
 .safety-list{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:13px}.safety-list li{color:var(--foreground)}
+.page-listen{position:fixed;right:16px;bottom:88px;z-index:40;width:52px;height:52px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer}
+@media(min-width:900px){.page-listen{bottom:24px}}
